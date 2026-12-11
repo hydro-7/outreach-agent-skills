@@ -1,0 +1,1035 @@
+{
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request": {
+      "$ref": "request.schema.json"
+    },
+    "country_assessment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "route": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "eligibility": {
+            "enum": [
+              "compatible",
+              "conditional",
+              "incompatible",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "route",
+          "summary",
+          "evidence_ids",
+          "eligibility"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "claim_kind": {
+            "enum": [
+              "route",
+              "entity",
+              "careers",
+              "authorization",
+              "history",
+              "support",
+              "restriction",
+              "hiring",
+              "profile",
+              "affiliation",
+              "title",
+              "team",
+              "location",
+              "original_date",
+              "open_status",
+              "requirements",
+              "application",
+              "salary",
+              "recruiter_link",
+              "contact_channel",
+              "other"
+            ]
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "government",
+              "employer",
+              "authorized_ats",
+              "professional",
+              "news",
+              "board",
+              "agency",
+              "community",
+              "other"
+            ]
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "published_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "effective_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "access": {
+            "enum": [
+              "direct",
+              "index",
+              "blocked"
+            ]
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "lead",
+              "contradicted"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "Unverified"
+            ]
+          },
+          "origin_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contradictions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "subject_id",
+          "country",
+          "claim_kind",
+          "claim",
+          "url",
+          "title",
+          "publisher",
+          "category",
+          "excerpt",
+          "published_on",
+          "effective_on",
+          "retrieved_at",
+          "access",
+          "status",
+          "confidence",
+          "origin_key",
+          "contradictions"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "employers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "evidence_refs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "confidence": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "Unverified"
+            ]
+          },
+          "material_conflict": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "legal_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "registration_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "technical_roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "careers_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "route": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "route_eligibility": {
+            "enum": [
+              "compatible",
+              "conditional",
+              "incompatible",
+              "unknown"
+            ]
+          },
+          "authorization": {
+            "enum": [
+              "verified",
+              "not_required",
+              "required_unverified",
+              "unknown",
+              "incompatible"
+            ]
+          },
+          "history": {
+            "enum": [
+              "recent",
+              "historical",
+              "none_evidenced",
+              "unknown"
+            ]
+          },
+          "current_support": {
+            "enum": [
+              "confirmed",
+              "negative",
+              "unknown",
+              "independent_rights"
+            ]
+          },
+          "candidate_fit": {
+            "enum": [
+              "match",
+              "partial",
+              "mismatch",
+              "unknown"
+            ]
+          },
+          "hiring_signals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "latest_evidence_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "tier": {
+            "enum": [
+              "verified_compatible",
+              "promising",
+              "investigate",
+              "excluded"
+            ]
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "factors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "value",
+                "reason",
+                "evidence_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "score": {
+            "type": "object",
+            "properties": {
+              "observed": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "lower": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "upper": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "observed",
+              "lower",
+              "upper",
+              "coverage"
+            ],
+            "additionalProperties": false
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "country",
+          "evidence_refs",
+          "confidence",
+          "material_conflict",
+          "reason",
+          "name",
+          "legal_name",
+          "registration_id",
+          "industry",
+          "locations",
+          "technical_roles",
+          "careers_url",
+          "route",
+          "route_eligibility",
+          "authorization",
+          "history",
+          "current_support",
+          "candidate_fit",
+          "hiring_signals",
+          "latest_evidence_date",
+          "tier",
+          "next_action",
+          "factors"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "evidence_refs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "confidence": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "Unverified"
+            ]
+          },
+          "material_conflict": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "employer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "designation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "team": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "technical_recruiter",
+              "international_recruiter",
+              "hiring_manager",
+              "engineering_manager",
+              "technical_lead",
+              "recent_hire",
+              "relocated_employee",
+              "similar_background",
+              "alumni",
+              "former_colleague",
+              "ta_leader",
+              "founder_cto",
+              "external_consultant",
+              "other"
+            ]
+          },
+          "profile_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "profile_access": {
+            "enum": [
+              "direct",
+              "index",
+              "blocked",
+              "unknown"
+            ]
+          },
+          "affiliation": {
+            "enum": [
+              "current",
+              "external_link_verified",
+              "former",
+              "unknown"
+            ]
+          },
+          "last_verified": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "uncertain",
+              "excluded"
+            ]
+          },
+          "outreach": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hiring_or_relocation_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "factors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "value",
+                "reason",
+                "evidence_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "score": {
+            "type": "object",
+            "properties": {
+              "observed": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "lower": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "upper": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "coverage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "observed",
+              "lower",
+              "upper",
+              "coverage"
+            ],
+            "additionalProperties": false
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "country",
+          "evidence_refs",
+          "confidence",
+          "material_conflict",
+          "reason",
+          "employer_id",
+          "name",
+          "designation",
+          "team",
+          "location",
+          "category",
+          "profile_url",
+          "profile_access",
+          "affiliation",
+          "last_verified",
+          "status",
+          "outreach",
+          "hiring_or_relocation_evidence",
+          "factors"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "evidence_refs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "confidence": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "Unverified"
+            ]
+          },
+          "material_conflict": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "employer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "req_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "application_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "original_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "date_basis": {
+            "enum": [
+              "original_employer",
+              "original_attributable_announcement",
+              "repost",
+              "modified",
+              "indexed",
+              "unknown"
+            ]
+          },
+          "open_status": {
+            "enum": [
+              "open",
+              "closed",
+              "unknown"
+            ]
+          },
+          "open_checked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "experience_requirements": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "seniority": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "technical_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "other_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "salary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "immigration": {
+            "enum": [
+              "supported",
+              "not_excluded_unknown_support",
+              "independent_rights",
+              "incompatible",
+              "unknown"
+            ]
+          },
+          "candidate_match": {
+            "enum": [
+              "match",
+              "mismatch",
+              "unknown"
+            ]
+          },
+          "match_rationale": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "recruiter_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "uncertain",
+              "excluded"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "country",
+          "evidence_refs",
+          "confidence",
+          "material_conflict",
+          "reason",
+          "employer_id",
+          "title",
+          "location",
+          "req_id",
+          "application_url",
+          "original_date",
+          "date_basis",
+          "open_status",
+          "open_checked_at",
+          "experience_requirements",
+          "seniority",
+          "technical_requirements",
+          "other_requirements",
+          "salary",
+          "immigration",
+          "candidate_match",
+          "match_rationale",
+          "recruiter_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "searches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1
+              },
+              "family": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "outcome": {
+                "enum": [
+                  "searched",
+                  "retrieved",
+                  "blocked",
+                  "unavailable",
+                  "not_applicable"
+                ]
+              },
+              "new_entities": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "query",
+              "family",
+              "at",
+              "outcome",
+              "new_entities",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "done",
+              "partial",
+              "blocked",
+              "not_applicable",
+              "not_attempted"
+            ]
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "excluded_summary": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "stop_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "second_pass": {
+          "enum": [
+            "completed",
+            "partial",
+            "not_done"
+          ]
+        },
+        "live_research": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "searches",
+        "coverage",
+        "limitations",
+        "excluded_summary",
+        "stop_reason",
+        "second_pass",
+        "live_research"
+      ],
+      "additionalProperties": false
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "run_id",
+    "request",
+    "country_assessment",
+    "evidence",
+    "employers",
+    "contacts",
+    "jobs",
+    "audit",
+    "next_actions"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Job intelligence report"
+}

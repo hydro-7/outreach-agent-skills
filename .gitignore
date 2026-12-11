@@ -1,0 +1,48 @@
+# Python / local environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+# Private candidate and research data: keep outside this repo where possible.
+private/
+local/
+profiles/
+resumes/
+reports/
+research-output/
+cache/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+candidate.local.json
+config.local.json
+ranked.json
+cache.json
+REPORT.json
+RANKED.json
+
+# Generated archives / machine files
+*.zip
+.DS_Store
+Thumbs.db
+
+# Email outreach: local credentials and private operational data
+credentials.json
+token.json
+*.pem
+*.key
+contacts.local.*
+outreach.local.*
+email-logs/
+node_modules/

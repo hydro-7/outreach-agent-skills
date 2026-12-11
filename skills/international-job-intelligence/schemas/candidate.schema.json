@@ -1,0 +1,142 @@
+{
+  "type": "object",
+  "properties": {
+    "citizenship": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$"
+    },
+    "residence_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$"
+    },
+    "years_experience": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "education": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "university": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "graduation_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "previous_employers": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "skills": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "projects": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "seniority": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "languages": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "work_authorization": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "salary_expectation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "relocation_preferences": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "citizenship",
+    "residence_country",
+    "years_experience",
+    "skills",
+    "roles",
+    "provenance"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,148 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "claim_kind": {
+      "enum": [
+        "route",
+        "entity",
+        "careers",
+        "authorization",
+        "history",
+        "support",
+        "restriction",
+        "hiring",
+        "profile",
+        "affiliation",
+        "title",
+        "team",
+        "location",
+        "original_date",
+        "open_status",
+        "requirements",
+        "application",
+        "salary",
+        "recruiter_link",
+        "contact_channel",
+        "other"
+      ]
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "government",
+        "employer",
+        "authorized_ats",
+        "professional",
+        "news",
+        "board",
+        "agency",
+        "community",
+        "other"
+      ]
+    },
+    "excerpt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "effective_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "access": {
+      "enum": [
+        "direct",
+        "index",
+        "blocked"
+      ]
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "lead",
+        "contradicted"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "High",
+        "Medium",
+        "Low",
+        "Unverified"
+      ]
+    },
+    "origin_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "id",
+    "subject_id",
+    "country",
+    "claim_kind",
+    "claim",
+    "url",
+    "title",
+    "publisher",
+    "category",
+    "excerpt",
+    "published_on",
+    "effective_on",
+    "retrieved_at",
+    "access",
+    "status",
+    "confidence",
+    "origin_key",
+    "contradictions"
+  ],
+  "additionalProperties": false
+}

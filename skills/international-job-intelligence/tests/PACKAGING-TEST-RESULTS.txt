@@ -1,0 +1,43 @@
+test_01_valid_register_country (test_engine.TestEngine.test_01_valid_register_country) ... ok
+test_02_nonconventional_route (test_engine.TestEngine.test_02_nonconventional_route) ... ok
+test_03_historical_not_current (test_engine.TestEngine.test_03_historical_not_current) ... ok
+test_04_negative_overrides_score (test_engine.TestEngine.test_04_negative_overrides_score) ... ok
+test_05_wrong_country_subsidiary (test_engine.TestEngine.test_05_wrong_country_subsidiary) ... ok
+test_06_date_window_boundaries (test_engine.TestEngine.test_06_date_window_boundaries) ... ok
+test_07_old_job (test_engine.TestEngine.test_07_old_job) ... ok
+test_08_repost (test_engine.TestEngine.test_08_repost) ... ok
+test_09_missing_date (test_engine.TestEngine.test_09_missing_date) ... ok
+test_10_closed_job (test_engine.TestEngine.test_10_closed_job) ... ok
+test_11_experience_mismatch (test_engine.TestEngine.test_11_experience_mismatch) ... ok
+test_12_url_missing_identity_proof (test_engine.TestEngine.test_12_url_missing_identity_proof) ... ok
+test_13_former_employee (test_engine.TestEngine.test_13_former_employee) ... ok
+test_14_conflicting_immigration (test_engine.TestEngine.test_14_conflicting_immigration) ... ok
+test_15_duplicate_jobs (test_engine.TestEngine.test_15_duplicate_jobs) ... ok
+test_16_duplicate_contacts (test_engine.TestEngine.test_16_duplicate_contacts) ... ok
+test_17_missing_candidate (test_engine.TestEngine.test_17_missing_candidate) ... ok
+test_18_contacts_without_jobs (test_engine.TestEngine.test_18_contacts_without_jobs) ... ok
+test_19_jobs_without_contacts (test_engine.TestEngine.test_19_jobs_without_contacts) ... ok
+test_20_blocked_profile (test_engine.TestEngine.test_20_blocked_profile) ... ok
+test_21_unknown_score (test_engine.TestEngine.test_21_unknown_score) ... ok
+test_22_rank_deterministic (test_engine.TestEngine.test_22_rank_deterministic) ... ok
+test_23_public_urls (test_engine.TestEngine.test_23_public_urls) ... ok
+test_24_missing_evidence (test_engine.TestEngine.test_24_missing_evidence) ... ok
+test_25_not_live (test_engine.TestEngine.test_25_not_live) ... ok
+test_26_stale_open (test_engine.TestEngine.test_26_stale_open) ... ok
+test_27_date_evidence_mismatch (test_engine.TestEngine.test_27_date_evidence_mismatch) ... ok
+test_28_storage_opt_in_and_idempotence (test_engine.TestEngine.test_28_storage_opt_in_and_idempotence) ... ok
+test_29_unverified_evidence (test_engine.TestEngine.test_29_unverified_evidence) ... ok
+test_30_missing_second_pass (test_engine.TestEngine.test_30_missing_second_pass) ... ok
+test_31_unknown_work_rights (test_engine.TestEngine.test_31_unknown_work_rights) ... ok
+test_32_no_req_id_duplicate_check (test_engine.TestEngine.test_32_no_req_id_duplicate_check) ... ok
+test_33_invalid_request (test_engine.TestEngine.test_33_invalid_request) ... ok
+test_34_wrong_subject (test_engine.TestEngine.test_34_wrong_subject) ... ok
+test_35_unknown_support_not_confirmed (test_engine.TestEngine.test_35_unknown_support_not_confirmed) ... ok
+test_36_explicit_exclusion (test_engine.TestEngine.test_36_explicit_exclusion) ... ok
+test_37_duplicate_title_different_req_review_only (test_engine.TestEngine.test_37_duplicate_title_different_req_review_only) ... ok
+test_38_source_registry (test_engine.TestEngine.test_38_source_registry) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.068s
+
+OK

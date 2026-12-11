@@ -1,0 +1,59 @@
+{
+  "run_id": "example-empty-no-live-data",
+  "request": {
+    "mode": "B",
+    "country": "NL",
+    "company": "Booking.com",
+    "as_of": "2026-12-11",
+    "timezone": "Asia/Kolkata",
+    "candidate": {
+      "citizenship": "IN",
+      "residence_country": "IN",
+      "years_experience": null,
+      "education": null,
+      "university": null,
+      "graduation_date": null,
+      "previous_employers": null,
+      "skills": null,
+      "projects": null,
+      "roles": [
+        "software engineering",
+        "AI",
+        "ML",
+        "data science",
+        "data engineering"
+      ],
+      "seniority": null,
+      "languages": null,
+      "work_authorization": null,
+      "salary_expectation": null,
+      "relocation_preferences": null,
+      "provenance": {
+        "citizenship": "supplied use case",
+        "residence_country": "supplied use case",
+        "roles": "supplied use case"
+      }
+    },
+    "depth": "standard",
+    "persist": false
+  },
+  "country_assessment": [],
+  "evidence": [],
+  "employers": [],
+  "contacts": [],
+  "jobs": [],
+  "audit": {
+    "searches": [],
+    "coverage": {},
+    "limitations": [
+      "Example only; no live research performed"
+    ],
+    "excluded_summary": [],
+    "stop_reason": "Example input/output shape",
+    "second_pass": "not_done",
+    "live_research": false
+  },
+  "next_actions": [
+    "Run actual permitted web research before publishing any results."
+  ]
+}
