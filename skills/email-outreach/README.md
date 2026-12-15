@@ -6,7 +6,7 @@ The aim is to send fewer, better, relevant emails — not to maximize outreach v
 
 ## Overview
 
-[`SKILL.md`](./SKILL.md) contains the complete operating instructions for an AI assistant. It covers the entire workflow, from identifying relevant hiring contacts to checking email history, preparing drafts, sending authorized messages and reporting the outcome.
+[`SKILL.md`](./SKILL.md) contains the core operating instructions and links to detailed reference files for an AI assistant. It covers the entire workflow, from identifying relevant hiring contacts to checking email history, preparing drafts, sending authorized messages and reporting the outcome.
 
 | Capability | Description |
 | --- | --- |
@@ -21,7 +21,20 @@ The aim is to send fewer, better, relevant emails — not to maximize outreach v
 
 ## Getting started
 
-Place `README.md` and `SKILL.md` together. Upload `SKILL.md` to your AI assistant or add it to a project's instructions or knowledge files. For a platform with native skill support, use its supported skill installation procedure. No programming or API key is required simply to use the writing instructions.
+Extract the entire `personalized-career-outreach` directory, preserving `SKILL.md` and `references/`. This package follows the [Agent Skills specification](https://agentskills.io/specification). Use the supported skill installation procedure in your agent host. For Codex, place the directory under `.agents/skills/` in the repository or the user-level skills directory; see [OpenAI's build skills documentation](https://learn.chatgpt.com/docs/build-skills). For Claude Code, place it under `.claude/skills/` in the project or `~/.claude/skills/` for personal use. For hosts with file upload but no native skills, upload the core file and all four reference files together. No programming or API key is required simply to use the writing instructions.
+
+```text
+personalized-career-outreach/
+  SKILL.md
+  README.md
+  references/
+    profile-and-research.md
+    email-writing.md
+    follow-up-policy.md
+    execution-and-reporting.md
+```
+
+The agent should load only the relevant references for read-only tasks and all four before a mailbox write.
 
 Provide the candidate's latest resumes, target opportunities and preferred writing style. If you want the assistant to check previous correspondence, create drafts, send emails or update an outreach tracker, connect the corresponding mailbox and file or spreadsheet service using the platform's authorized integrations.
 
@@ -167,7 +180,7 @@ The assistant should report successful sends, drafts, skipped contacts and failu
 
 | File | Purpose |
 | --- | --- |
-| [`SKILL.md`](./SKILL.md) | Complete agent instructions, templates, decision rules and preflight checklist. |
+| [`SKILL.md`](./SKILL.md) | Core instructions and links to the detailed reference files. |
 | [`README.md`](./README.md) | Setup guide, workflow, usage examples and operating policies. |
 
 Customize candidate information through the supplied profile and resumes, not by embedding one user's private information in the reusable skill. The default subject pattern, tone, follow-up cadence and target role preferences can be changed through explicit user instructions. The skill is designed to work with different accounts and assistants, provided the necessary tools and permissions exist.
